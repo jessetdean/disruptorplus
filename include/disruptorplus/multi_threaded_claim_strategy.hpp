@@ -536,8 +536,13 @@ namespace disruptorplus
             return last_published_after(sequence);
         }
         
+        sequence_t next_claimable() const
+        {
+            return m_nextClaimable.load(std::memory_order_relaxed);
+        }
+
     private:
-    
+
         bool is_published(sequence_t sequence) const
         {
             return m_published[sequence & m_indexMask].load(std::memory_order_acquire) == sequence;

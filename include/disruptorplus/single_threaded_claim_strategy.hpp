@@ -497,10 +497,15 @@ namespace disruptorplus
             return wait_until_published(sequence, timeoutTime);
         }
 
+        sequence_t next_claimable() const
+        {
+            return m_nextSequenceToClaim;
+        }
+
     private:
-    
+
         const size_t m_bufferSize;
-        
+
         // The next sequence to be claimed (may not yet be available).
         sequence_t m_nextSequenceToClaim;
         
